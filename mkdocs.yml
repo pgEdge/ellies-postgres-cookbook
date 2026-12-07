@@ -154,6 +154,7 @@ nav:
       - Running Read-Only Queries: postgres_mcp/read_only.md
       - Searching by Meaning: postgres_mcp/similarity_search.md
       - Reading Resources and Prompts: postgres_mcp/resources_and_prompts.md
+      - Letting a Model Call the Tools: postgres_mcp/model_tools.md
   - Using the pgEdge Control Plane API:
       - Checking the Cluster: control_plane/cluster_status.md
       - Creating a Database: control_plane/create_database.md

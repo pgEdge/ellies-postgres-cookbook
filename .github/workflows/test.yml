@@ -639,8 +639,9 @@ jobs:
         with:
           ruby-version: '3.4'
 
-      # Only nomic-embed-text is needed here, but the other jobs' cache
-      # already holds it, so restore that cache rather than keep another.
+      # The other jobs' cache holds both models that this job needs:
+      # nomic-embed-text for the embeddings, and qwen2.5:1.5b for the
+      # model_tools recipe.
       - name: Restore the Ollama models
         uses: actions/cache/restore@v4
         with:
@@ -649,7 +650,7 @@ jobs:
 
       # Listen on every address, so that the test server and the MCP Server
       # can reach Ollama at host.docker.internal.
-      - name: Install Ollama and pull the embedding model
+      - name: Install Ollama and pull the models
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
           sudo systemctl stop ollama || true
@@ -661,6 +662,7 @@ jobs:
           done
           curl -fsS http://localhost:11434/
           ollama pull nomic-embed-text
+          ollama pull qwen2.5:1.5b
 
       # Ask for an embedding from inside the container, the way the
       # vectorizer will, which also loads the model before the seeding.
