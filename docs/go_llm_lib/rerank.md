@@ -71,7 +71,7 @@ program reads the variables:
 ## Creating the Client
 
 The program builds a client for the `voyage` provider with `llm.NewClient`,
-and selects the `rerank-2.5` model in the `llm.Options` value. Other
+and selects the `rerank-3` model in the `llm.Options` value. Other
 providers return an error from `Rerank`. The retry settings keep the wait
 short when the service is unreachable. The following code builds the
 client:

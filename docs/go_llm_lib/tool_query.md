@@ -209,3 +209,6 @@ recipe:
   a recipe to the cookbook.
 - The [Connecting to PostgreSQL and Running a Query](../postgresql/connect_and_query.md)
   recipe explains the connection code in more detail.
+- The [Letting a Model Call the Tools](../postgres_mcp/model_tools.md)
+  recipe runs the same kind of loop over the tools of a pgEdge Postgres MCP
+  Server, in every supported language.

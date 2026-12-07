@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+#
+# Checks the shape of the model_tools output, which varies from run to
+# run: one or more "Tool call: <name>" lines, at least one of which names
+# a tool that the program offers, then an "Answer:" line that holds some text. Fails on empty or blank output
+# and on error text.
+#
+# Copyright (c) 2026, pgEdge, Inc.
+# This code is released under the PostgreSQL License.
+
+set -uo pipefail
+
+output="$(cat)"
+
+if [[ -z "${output//[[:space:]]/}" ]]; then
+    echo "check_output: the program printed nothing" >&2
+    exit 1
+fi
+
+if grep -qiE '^(error|panic|fatal|exception)' <<<"$output"; then
+    echo "check_output: the output contains error text" >&2
+    exit 1
+fi
+
+# The tool call lines come first. A model may ask for a tool that it was
+# not offered, which the program refuses, but it must call at least one of
+# the two that it was offered.
+calls=0
+while IFS= read -r line; do
+    if [[ "$line" =~ ^Tool\ call:\ (count_rows|query_database)$ ]]; then
+        calls=$((calls + 1))
+    elif [[ "$line" =~ ^Tool\ call:\ [^[:space:]]+$ ]]; then
+        :
+    elif [[ "$line" == Answer:* ]]; then
+        break
+    else
+        echo "check_output: unexpected line: $line" >&2
+        exit 1
+    fi
+done <<<"$output"
+
+if (( calls == 0 )); then
+    echo "check_output: the model called no tool" >&2
+    exit 1
+fi
+
+# Everything from the "Answer:" line on is the answer, which may run to
+# several lines but must carry text of its own.
+rest="$(printf '%s\n' "$output" | sed -n '/^Answer:/,$p')"
+rest="${rest#Answer:}"
+if [[ -z "${rest//[[:space:]]/}" ]]; then
+    echo "check_output: the answer is blank" >&2
+    exit 1
+fi

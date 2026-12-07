@@ -636,6 +636,8 @@ recipe:
   text is closest in meaning to a question.
 - The [Calling AI DBA Workbench MCP Tools](../ai_dba_workbench/mcp_tools.md)
   recipe calls the same kind of tools through the AI DBA Workbench.
+- The [Letting a Model Call the Tools](model_tools.md) recipe lets a
+  language model choose which of the server's tools to call.
 - The
   [pgEdge Postgres MCP Server documentation](https://docs.pgedge.com/pgedge-postgres-mcp-server/)
   describes every tool, resource and setting.

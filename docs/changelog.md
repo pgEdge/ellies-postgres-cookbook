@@ -22,9 +22,10 @@ and this project adheres to
   Result, Finding an Answer to a Reworded Question, Expiring Cached
   Results, Invalidating Cached Results by Tag, and Measuring the Cache Hit
   Rate.
-- Five recipes for the pgEdge Postgres MCP Server 1.1.0: Connecting to
+- Six recipes for the pgEdge Postgres MCP Server 1.1.0: Connecting to
   the MCP Server, Exploring a Schema, Running Read-Only Queries,
-  Searching by Meaning, and Reading Resources and Prompts.
+  Searching by Meaning, Reading Resources and Prompts, and Letting a
+  Model Call the Tools.
 - Five recipes for the pgEdge Control Plane v0.11.0 API: Checking the
   Cluster, Creating a Database, Connecting to a Database, Following a
   Task, and Changing a Database's Settings.
