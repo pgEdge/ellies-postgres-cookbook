@@ -73,7 +73,7 @@ func loadConfig() config {
 // error from Rerank.
 func newRerankClient(cfg config) (llm.Client, error) {
 	client, err := llm.NewClient("voyage", llm.Options{
-		Model:   "rerank-2.5",
+		Model:   "rerank-3",
 		APIKey:  cfg.apiKey,
 		BaseURL: cfg.baseURL,
 		// Retry briefly, so that an unreachable server fails quickly.
