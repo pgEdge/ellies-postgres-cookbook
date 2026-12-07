@@ -1,6 +1,6 @@
 module github.com/pgEdge/ellies-postgres-cookbook/recipes/postgres_mcp/model_tools/go
 
-go 1.25.0
+go 1.26.10
 
 // --8<-- [start:deps]
 // The program uses only the standard library, so there is nothing to add.
